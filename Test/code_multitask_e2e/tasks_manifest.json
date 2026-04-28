@@ -1,0 +1,43 @@
+{
+  "tasks": [
+    {
+      "task_id": "gpt2_len128",
+      "workload_family": "autoregressive_text_generation",
+      "paper_aligned_source": "SHAFT examples/text-generation/test_gpt2_128_comm.sh",
+      "model_type": "gpt2",
+      "model_name_or_path": "gpt2",
+      "context_len": 128,
+      "generate_len": 1,
+      "metric": "performance_only",
+      "baseline_entrypoint": "SHAFT/examples/text-generation/run_generation_private.py",
+      "ours_entrypoint": "Test/code_multitask_e2e/run_private_gpt2_task.py"
+    },
+    {
+      "task_id": "vit_base224",
+      "workload_family": "vit_classification",
+      "paper_aligned_source": "SHAFT examples/image-classification/test_vit_base_224_comm.sh",
+      "model_name_or_path": "google/vit-base-patch16-224",
+      "subset_manifest": "Test/code_multitask_e2e/vit_base_224_1sample.json",
+      "image_size": 224,
+      "max_eval_samples": 1,
+      "metric": "performance_only_smoke_then_task_accuracy_if_extended",
+      "baseline_entrypoint": "SHAFT/examples/image-classification/run_image_classification_private.py",
+      "ours_entrypoint": "Test/code_multitask_e2e/run_private_vit_task.py"
+    },
+    {
+      "task_id": "3dgs",
+      "workload_family": "template_based_3dgs",
+      "paper_aligned_source": "PRECISE mainline 3DGS pipeline",
+      "input_image": "FastAvatar/docs/assets/images/input1.png",
+      "methods": [
+        "crypten_bolt",
+        "shaft",
+        "degree8",
+        "degree14"
+      ],
+      "metric": "psnr_ssim_task_deg",
+      "baseline_entrypoint": "existing paper provenance or workload-specific wrapper",
+      "ours_entrypoint": "Test/code_degree14_e2e/test_full_encrypted_with_decoder_degree14_fix16.py"
+    }
+  ]
+}

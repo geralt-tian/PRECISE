@@ -1,0 +1,54 @@
+# Large model/checkpoint files
+*.pth
+*.pth.backup
+*.bin
+*.zip
+*.tar.gz
+*.safetensors
+pretrained_weights/
+downloaded_models/
+model_cache/
+
+# Runtime datasets, caches, and experiment outputs
+Test/cache/
+Test/results/
+results/
+outputs/
+logs/
+best_views/
+comparison_all_views/
+FastAvatar/results*/
+FastAvatar/pretrained_weights/
+SHAFT/result/
+ReplaceAvatar/test*/
+ReplaceAvatar/output*/
+*.ply
+*.pt
+*.npy
+*.log
+
+# Python/build/editor
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+.env
+venv/
+*_env/
+build/
+dist/
+.vscode/
+.idea/
+CLAUDE.md
+
+# Generated experiment outputs
+SHAFT/tests/*.png
+SHAFT/tests/*.pdf
+SHAFT/*.png
+SHAFT/*.pdf
+SHAFT/experiment/*.png
+SHAFT/experiment/*.pdf
+SHAFT/experiment/comparison_results/
+SHAFT/experiment/comparison_vs_gt/
+FastAvatar/softmax_analysis/

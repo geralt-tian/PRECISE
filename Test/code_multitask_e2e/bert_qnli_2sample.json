@@ -1,0 +1,15 @@
+{
+  "task_id": "bert_qnli_2sample",
+  "task_name": "qnli",
+  "model_name_or_path": "andeskyl/bert-base-cased-qnli",
+  "max_length": 128,
+  "pad_to_max_length": true,
+  "indices": [
+    0,
+    1
+  ],
+  "operator_indices": [
+    0,
+    1
+  ]
+}

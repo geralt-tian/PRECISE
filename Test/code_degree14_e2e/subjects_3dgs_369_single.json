@@ -1,0 +1,11 @@
+{
+  "task_id": "3dgs_subject369",
+  "data_root": "FastAvatar/data",
+  "subjects": [
+    {
+      "subject_id": "369",
+      "input_image": "images/00000_00.png",
+      "transforms": "transforms.json"
+    }
+  ]
+}
