@@ -32,14 +32,13 @@ Examples:
 ```bash
 bash experiments/run/01_gelu_error.sh
 REPEATS=1 bash experiments/run/03_operator_overhead.sh
-RESULT_ROOT=Test/results/task-accuracy bash experiments/run/05_task_accuracy.sh
+RESULT_ROOT=PRECISE/Test/results/task-accuracy bash experiments/run/05_task_accuracy.sh
 ```
 
 ## Repository Layout
 
 - `FastAvatar/`: FastAvatar code and small 3D avatar sample inputs required by the 3D avatar scripts.
 - `SHAFT/`: SHAFT runtime, operator protocols, benchmarks, tests, and example entrypoints, excluding models and generated results.
-- `PRECISE/`: PRECISE 3D avatar secure inference entrypoints.
-- `Test/`: required experiment scripts, manifests, and summarization helpers.
+- `PRECISE/`: PRECISE 3D avatar secure inference entrypoints plus required experiment scripts, manifests, and summarization helpers under `PRECISE/Test/`.
 - `experiments/run/`: reviewer-facing wrappers for the required experiment data.
 - `scripts/download_data.sh`: prepares public LAMBADA and WikiText-103 caches used by GPT-2 accuracy tests.

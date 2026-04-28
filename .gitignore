@@ -10,8 +10,8 @@ downloaded_models/
 model_cache/
 
 # Runtime datasets, caches, and experiment outputs
-Test/cache/
-Test/results/
+PRECISE/Test/cache/
+PRECISE/Test/results/
 results/
 outputs/
 logs/

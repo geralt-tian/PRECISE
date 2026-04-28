@@ -16,7 +16,7 @@ def write_jsonl(path: Path, rows: Iterable[dict]) -> None:
 
 
 def prepare_lambada(repo_root: Path, dry_run: bool) -> Path:
-    target = repo_root / 'Test' / 'cache' / 'lambada_openai' / 'lambada_test.jsonl'
+    target = repo_root / 'PRECISE' / 'Test' / 'cache' / 'lambada_openai' / 'lambada_test.jsonl'
     if target.exists():
         print(f'[ok] LAMBADA exists: {target}')
         return target
@@ -31,7 +31,7 @@ def prepare_lambada(repo_root: Path, dry_run: bool) -> Path:
 
 
 def prepare_wikitext(repo_root: Path, dry_run: bool) -> Path:
-    target = repo_root / 'Test' / 'cache' / 'wikitext103' / 'wiki.test.tokens'
+    target = repo_root / 'PRECISE' / 'Test' / 'cache' / 'wikitext103' / 'wiki.test.tokens'
     if target.exists():
         print(f'[ok] WikiText-103 exists: {target}')
         return target
