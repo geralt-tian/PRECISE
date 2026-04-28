@@ -20,8 +20,8 @@ comparison_all_views/
 FastAvatar/results*/
 FastAvatar/pretrained_weights/
 SHAFT/result/
-ReplaceAvatar/test*/
-ReplaceAvatar/output*/
+PRECISE/test*/
+PRECISE/output*/
 *.ply
 *.pt
 *.npy

@@ -249,7 +249,7 @@ for NETWORK in LAN WAN; do
             ;;
           3dgs)
             (
-              cd "$ROOT_DIR/ReplaceAvatar"
+              cd "$ROOT_DIR/PRECISE"
               run_3dgs_case "$NETWORK" "$METHOD" "$RUN_DIR"
             )
             ;;

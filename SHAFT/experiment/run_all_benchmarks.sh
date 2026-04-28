@@ -100,7 +100,7 @@ reset_network() {
 }
 
 prepare_workdir() {
-    cd ./ReplaceAvatar
+    cd ./PRECISE
 }
 
 # ============================================================================
@@ -170,7 +170,7 @@ run_3dgs_ours() {
     print_info "[${network}] 3DGS text - Ours (RK2+RK8+Millionaire+CUDA)"
     print_info "  configuration: softmax=rk2, gelu=rk8, relu=millionaire, cuda=true"
 
-    cd ./ReplaceAvatar
+    cd ./PRECISE
 
     python -u test_full_encrypted_with_decoder.py \
         --image ./FastAvatar/docs/assets/images/input1.png \
@@ -197,7 +197,7 @@ run_3dgs_shaft() {
     print_info "[${network}] 3DGS text - SHAFT (Original+Fourier+ODE)"
     print_info "  configuration: softmax=ode, gelu=fourier, relu=original"
 
-    cd ./ReplaceAvatar
+    cd ./PRECISE
 
     python -u test_full_encrypted_with_decoder.py \
         --image ./FastAvatar/docs/assets/images/input1.png \
@@ -222,7 +222,7 @@ run_3dgs_crypten_bolt() {
     print_info "[${network}] 3DGS text - CrypTen+BOLT (Original+BOLT+Reciprocal)"
     print_info "  configuration: softmax=reciprocal, gelu=bolt, relu=original"
 
-    cd ./ReplaceAvatar
+    cd ./PRECISE
 
     python -u test_full_encrypted_with_decoder.py \
         --image ./FastAvatar/docs/assets/images/input1.png \

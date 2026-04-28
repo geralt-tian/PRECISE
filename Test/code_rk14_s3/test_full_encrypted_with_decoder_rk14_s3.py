@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-REPLACEAVATAR_ROOT = REPO_ROOT / 'ReplaceAvatar'
-if str(REPLACEAVATAR_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPLACEAVATAR_ROOT))
+PRECISE_ROOT = REPO_ROOT / 'PRECISE'
+if str(PRECISE_ROOT) not in sys.path:
+    sys.path.insert(0, str(PRECISE_ROOT))
 
 _ORIGINAL_ADD_ARGUMENT = argparse.ArgumentParser.add_argument
 

@@ -108,7 +108,7 @@ payload = {
     "runtime_seconds": float(perf["total_time_seconds"]),
     "comm_bytes": int(perf["total_comm_bytes"]),
     "comm_rounds": int(perf["total_comm_rounds"]),
-    "runner_backend": "replaceavatar_3dgs_single_image_multitask_v1",
+    "runner_backend": "precise_3dgs_single_image_multitask_v1",
     "task_kind": "performance_only",
 }
 
@@ -259,7 +259,7 @@ case "$TASK" in
     ;;
   3dgs)
     (
-      cd "$ROOT_DIR/ReplaceAvatar"
+      cd "$ROOT_DIR/PRECISE"
       run_3dgs_case "$METHOD" "$RUN_DIR"
     )
     ;;

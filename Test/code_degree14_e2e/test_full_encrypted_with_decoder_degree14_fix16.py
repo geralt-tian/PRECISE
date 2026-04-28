@@ -10,9 +10,9 @@ from pathlib import Path
 
 PATCH_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = Path(__file__).resolve().parents[2]
-REPLACEAVATAR_ROOT = REPO_ROOT / "ReplaceAvatar"
-if str(REPLACEAVATAR_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPLACEAVATAR_ROOT))
+PRECISE_ROOT = REPO_ROOT / "PRECISE"
+if str(PRECISE_ROOT) not in sys.path:
+    sys.path.insert(0, str(PRECISE_ROOT))
 
 from degree14_fix16_runtime_patch import maybe_install_degree14_fix16_patch
 

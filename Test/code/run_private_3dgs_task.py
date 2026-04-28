@@ -27,7 +27,7 @@ from gs_task_common import evaluate_render_metrics, load_subject_entries
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TEST_CODE_ROOT = REPO_ROOT / "Test" / "code"
-ENCRYPTED_ENTRYPOINT = REPO_ROOT / "ReplaceAvatar" / "test_full_encrypted_with_decoder.py"
+ENCRYPTED_ENTRYPOINT = REPO_ROOT / "PRECISE" / "test_full_encrypted_with_decoder.py"
 
 
 def parse_args() -> argparse.Namespace:

@@ -10,7 +10,7 @@ SMOKE_ROOT="$RESULT_ROOT/smoke"
 SUMMARY_DIR="$RESULT_ROOT/summary"
 REPEATS="${REPEATS:-1}"
 
-ENTRYPOINT="$ROOT_DIR/ReplaceAvatar/test_full_encrypted_with_decoder.py"
+ENTRYPOINT="$ROOT_DIR/PRECISE/test_full_encrypted_with_decoder.py"
 SUMMARY_SCRIPT="$TEST_DIR/scripts/summarize_compare_bitwidth.py"
 IMAGE_PATH="$ROOT_DIR/FastAvatar/docs/assets/images/input1.png"
 
@@ -32,7 +32,7 @@ if ! [[ "$REPEATS" =~ ^[0-9]+$ ]] || [[ "$REPEATS" -lt 1 ]]; then
   exit 1
 fi
 
-cd "$ROOT_DIR/ReplaceAvatar"
+cd "$ROOT_DIR/PRECISE"
 
 validate_run_artifacts() {
   local run_dir="$1"

@@ -101,7 +101,7 @@ run_case() {
 
 trap reset_network EXIT
 
-cd "$ROOT_DIR/ReplaceAvatar"
+cd "$ROOT_DIR/PRECISE"
 
 for NETWORK in LAN WAN; do
   if [[ "$NETWORK" == "LAN" ]]; then

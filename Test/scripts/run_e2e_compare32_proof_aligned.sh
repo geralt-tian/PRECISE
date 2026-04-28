@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 TEST_DIR="$ROOT_DIR/Test"
 CODE_DIR="$TEST_DIR/code"
-ENTRYPOINT="$ROOT_DIR/ReplaceAvatar/test_full_encrypted_with_decoder.py"
+ENTRYPOINT="$ROOT_DIR/PRECISE/test_full_encrypted_with_decoder.py"
 IMAGE_PATH="$ROOT_DIR/FastAvatar/docs/assets/images/input1.png"
 RESULT_ROOT="${RESULT_ROOT:-}"
 REPEATS="${REPEATS:-3}"
@@ -111,7 +111,7 @@ run_case() {
 
 trap reset_network EXIT
 
-cd "$ROOT_DIR/ReplaceAvatar"
+cd "$ROOT_DIR/PRECISE"
 
 CONFIG_MATRIX=(
   "softmax64_gelu64 64 64"
