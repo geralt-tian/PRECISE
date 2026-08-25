@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
+"""Delegate to the full sitecustomize in code_multitask_e2e (installs SHAFT fork
+path + degree16/sigmoid17/tanh17 patches + all runtime hooks). The old minimal
+version here shadowed it whenever Test/code was first on PYTHONPATH."""
 
-from subprocess_runtime_hooks import (
-    maybe_apply_approximation_config_from_env,
-    maybe_install_prediction_capture_from_env,
-    maybe_install_sequential_sample_keys_from_env,
-    maybe_install_validation_subset_patch_from_env,
-    maybe_register_runtime_report_from_env,
-)
-from operator_tap_runtime import maybe_install_from_env
+from pathlib import Path
 
-maybe_apply_approximation_config_from_env()
-maybe_install_from_env()
-maybe_install_sequential_sample_keys_from_env()
-maybe_install_prediction_capture_from_env()
-maybe_install_validation_subset_patch_from_env()
-maybe_register_runtime_report_from_env()
+_full_dir = Path(__file__).resolve().parent.parent / "code_multitask_e2e"
+_full_path = _full_dir / "sitecustomize.py"
+_source = _full_path.read_text()
+exec(compile(_source, str(_full_path), "exec"), {"__file__": str(_full_path), "__name__": "sitecustomize"})

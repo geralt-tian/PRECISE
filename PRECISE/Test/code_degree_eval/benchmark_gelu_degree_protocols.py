@@ -32,6 +32,7 @@ class MethodSpec:
     tau: Optional[float]
     use_cuda: bool = True
     install_degree14_patch: bool = False
+    install_degree16_patch: bool = False
 
 
 METHOD_SPECS: Dict[str, MethodSpec] = {
@@ -45,6 +46,14 @@ METHOD_SPECS: Dict[str, MethodSpec] = {
         tau=4.0,
         use_cuda=True,
         install_degree14_patch=True,
+    ),
+    "degree16": MethodSpec(
+        label="degree16",
+        gelu_method="degree16",
+        compare_bitwidth=13,
+        tau=4.0,
+        use_cuda=True,
+        install_degree16_patch=True,
     ),
 }
 
@@ -81,6 +90,10 @@ def _configure_method(cfg, method: MethodSpec) -> None:
     elif method.gelu_method == "degree14":
         cfg.functions.gelu_method = "degree14"
         cfg.functions.gelu_degree14_compare_bitwidth = int(method.compare_bitwidth or 32)
+        cfg.functions.use_cuda = bool(method.use_cuda and torch.cuda.is_available())
+    elif method.gelu_method == "degree16":
+        cfg.functions.gelu_method = "degree16"
+        cfg.functions.gelu_degree16_compare_bitwidth = int(method.compare_bitwidth or 32)
         cfg.functions.use_cuda = bool(method.use_cuda and torch.cuda.is_available())
     else:
         raise ValueError(f"unsupported GELU method: {method.gelu_method}")
@@ -123,6 +136,12 @@ def _run_worker(
         from degree14_fixed16_runtime_patch import maybe_install_degree14_patch
 
         maybe_install_degree14_patch()
+
+    if method.install_degree16_patch:
+        sys.path.insert(0, str(REPO_ROOT / "PRECISE" / "Test" / "code_degree16_kernel"))
+        from degree16_masked_runtime_patch import maybe_install_degree16_patch
+
+        maybe_install_degree16_patch()
 
     crypten.init()
     _configure_method(cfg, method)

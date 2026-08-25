@@ -20,7 +20,6 @@ comparison_all_views/
 FastAvatar/results*/
 FastAvatar/pretrained_weights/
 SHAFT/result/
-PRECISE/test*/
 PRECISE/output*/
 *.ply
 *.pt

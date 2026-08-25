@@ -36,6 +36,7 @@ METHOD_SPECS: Dict[str, MethodSpec] = {
     "fourier": MethodSpec(label="fourier", gelu_method="fourier", compare_bitwidth=None, use_cuda=True),
     "rk8_64": MethodSpec(label="rk8_64", gelu_method="rk8", compare_bitwidth=64, use_cuda=True),
     "rk8_32": MethodSpec(label="rk8_32", gelu_method="rk8", compare_bitwidth=32, use_cuda=True),
+    "degree16": MethodSpec(label="degree16", gelu_method="degree16", compare_bitwidth=13, use_cuda=True),
 }
 
 
@@ -68,6 +69,10 @@ def _configure_gelu_method(cfg, method: MethodSpec) -> None:
         cfg.functions.gelu_fs_period = 8
     elif method.gelu_method == "bolt":
         cfg.functions.gelu_method = "bolt"
+    elif method.gelu_method == "degree16":
+        cfg.functions.gelu_method = "degree16"
+        cfg.functions.gelu_degree16_compare_bitwidth = int(method.compare_bitwidth or 32)
+        cfg.functions.use_cuda = bool(method.use_cuda and torch.cuda.is_available())
     else:
         raise ValueError(f"unsupported GELU method: {method.gelu_method}")
 
@@ -105,6 +110,11 @@ def _run_worker(
     from crypten.config import cfg
 
     crypten.init()
+    if method.gelu_method == "degree16":
+        sys.path.insert(0, str(REPO_ROOT / "PRECISE" / "Test" / "code_degree16_kernel"))
+        from degree16_masked_runtime_patch import maybe_install_degree16_patch
+
+        maybe_install_degree16_patch()
     _configure_gelu_method(cfg, method)
 
     device = "cuda" if method.use_cuda and torch.cuda.is_available() else "cpu"

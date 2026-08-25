@@ -17,6 +17,12 @@ for candidate in (BASE_TEST_CODE_ROOT, SHAFT_ROOT):
 
 from crypten_compat_runtime_patch import maybe_install_crypten_compat_patch
 from degree14_fix16_runtime_patch import maybe_install_degree14_fix16_patch
+KERNEL16_ROOT = PATCH_ROOT.parent / "code_degree16_kernel"
+if str(KERNEL16_ROOT) not in sys.path:
+    sys.path.insert(1, str(KERNEL16_ROOT))
+from degree16_masked_runtime_patch import maybe_install_degree16_patch
+from sigmoid17_masked_runtime_patch import maybe_install_sigmoid17_patch
+from tanh17_masked_runtime_patch import maybe_install_tanh17_patch
 from operator_tap_runtime import maybe_install_from_env
 from subprocess_runtime_hooks import (
     maybe_apply_approximation_config_from_env,
@@ -90,6 +96,9 @@ if compat_enabled or (approx_enabled and approx_profile == "ours"):
     maybe_install_crypten_compat_patch()
 if approx_enabled and gelu_method == "degree14":
     maybe_install_degree14_fix16_patch()
+maybe_install_degree16_patch()
+maybe_install_sigmoid17_patch()
+maybe_install_tanh17_patch()
 _maybe_install_millionaire_init_patch()
 
 maybe_apply_approximation_config_from_env()

@@ -40,5 +40,6 @@ RESULT_ROOT=PRECISE/Test/results/task-accuracy bash experiments/run/05_task_accu
 - `FastAvatar/`: FastAvatar code and small 3D avatar sample inputs required by the 3D avatar scripts.
 - `SHAFT/`: SHAFT runtime, operator protocols, benchmarks, tests, and example entrypoints, excluding models and generated results.
 - `PRECISE/`: PRECISE 3D avatar secure inference entrypoints plus required experiment scripts, manifests, and summarization helpers under `PRECISE/Test/`.
+- `PRECISE/Test/code_degree16_kernel/`: four-opening masked kernels and validation scripts for degree-16 GELU, degree-17 Sigmoid, and degree-17 Tanh.
 - `experiments/run/`: reviewer-facing wrappers for the required experiment data.
 - `scripts/download_data.sh`: prepares public LAMBADA and WikiText-103 caches used by GPT-2 accuracy tests.

@@ -271,6 +271,25 @@ def _approx_gelu_degree14(x: torch.Tensor) -> torch.Tensor:
     return gt_pos_tau * (x - p_x) + gt_neg_tau * p_x
 
 
+def _approx_gelu_degree16(x: torch.Tensor) -> torch.Tensor:
+    """Bit-exact Q16 replay of the degree-16 masked-kernel GELU flow."""
+    tau = 4.0
+    xd = x.double()
+    xq = (torch.sign(xd) * torch.floor(torch.abs(xd) * 65536.0)).long()
+    u = xq >> 2
+    s = (u * u) >> 17
+    t = s - 23552
+    w = (t * t) >> 18
+    y1 = (-5651639633 - 102711 * t - 687400 * w - 36 * t * w + 1615 * w * w) >> 18
+    r = (7741656742 + 172747 * t - 302102 * w + 20 * t * w - 394 * w * w - y1 * y1) >> 16
+    y0 = (xq >> 1) + r
+    p_x = (y0.double() / 65536.0).to(x.dtype)
+
+    gt_pos_tau = (x > tau).to(dtype=x.dtype)
+    gt_neg_tau = (x > -tau).to(dtype=x.dtype)
+    return gt_pos_tau * (x - p_x) + gt_neg_tau * p_x
+
+
 def compute_softmax(
     input_tensor: torch.Tensor,
     dim: Optional[int],
@@ -336,6 +355,8 @@ def compute_gelu(input_tensor: torch.Tensor, method: str, approximate: str = "no
         return _approx_gelu_rk8(input_tensor)
     if method == "degree14":
         return _approx_gelu_degree14(input_tensor)
+    if method == "degree16":
+        return _approx_gelu_degree16(input_tensor)
     raise ValueError(f"Unsupported plaintext GELU method: {method}")
 
 
@@ -572,6 +593,8 @@ def patched_plaintext_approximations(
             result = _approx_gelu_bolt(input_tensor)
         elif gelu_method == "degree14":
             result = _approx_gelu_degree14(input_tensor)
+        elif gelu_method == "degree16":
+            result = _approx_gelu_degree16(input_tensor)
         else:
             result = _approx_gelu_rk8(input_tensor)
         _record("gelu", result)
