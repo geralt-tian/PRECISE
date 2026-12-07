@@ -11,26 +11,25 @@ from statistics import mean, stdev
 from typing import Dict, Iterable, List, Tuple
 
 GB = 1024 ** 3
-TASK_ORDER = ["bert_qnli", "gpt2_len128", "vit_base224", "3dgs"]
+TASK_ORDER = ["bert_qnli", "gpt2_len128", "vit_base224"]
 TASK_DISPLAY = {
     "bert_qnli": "BERT-base (QNLI, L=128)",
     "gpt2_len128": "GPT-2 (context length 128)",
     "vit_base224": "ViT-base (224x224, 1 sample)",
-    "3dgs": "Template-based 3D avatar",
 }
 NETWORK_ORDER = ["RAW", "LAN", "WAN"]
 TASK_METHODS = {
-    "bert_qnli": ["shaft", "degree8", "degree14"],
-    "gpt2_len128": ["shaft", "degree8", "degree14"],
-    "vit_base224": ["shaft", "degree8", "degree14"],
-    "3dgs": ["shaft", "degree8", "degree14"],
+    "bert_qnli": ["crypten_bolt", "shaft", "degree16", "degree14", "degree8"],
+    "gpt2_len128": ["crypten_bolt", "shaft", "degree16", "degree14", "degree8"],
+    "vit_base224": ["crypten_bolt", "shaft", "degree16", "degree14", "degree8"],
 }
-METHOD_ORDER = ["crypten_bolt", "shaft", "degree8", "degree14"]
+METHOD_ORDER = ["crypten_bolt", "shaft", "degree16", "degree14", "degree8"]
 METHOD_DISPLAY = {
     "crypten_bolt": "CrypTen+BOLT",
     "shaft": "SHAFT (Fourier GELU)",
-    "degree8": "degree-8 (ours)",
-    "degree14": "degree-14 (ours)",
+    "degree16": "PRECISE (degree-16 GELU + RK2)",
+    "degree14": "degree-14 (legacy)",
+    "degree8": "degree-8 (legacy)",
 }
 
 def _load_json(path: Path) -> Dict[str, object]:

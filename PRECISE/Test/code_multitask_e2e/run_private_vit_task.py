@@ -90,6 +90,8 @@ def _build_env(
             env["MPCA_SOFTMAX_RK2_USE_32BIT_COMPARE"] = "1"
         if gelu_method in ("rk8", "degree14"):
             env["MPCA_GELU_RK8_COMPARE_BITWIDTH"] = str(int(gelu_rk8_compare_bitwidth))
+        if gelu_method == "degree16":
+            env["MPCA_GELU_DEGREE16_COMPARE_BITWIDTH"] = "13"
     env["MPCA_RUNTIME_REPORT_PATH"] = str(output_dir / "runtime_report.json")
     env["MPCA_OPERATOR_ONLY_REPORT_PATH"] = str(output_dir / "operator_only_runtime_report.json")
     return env

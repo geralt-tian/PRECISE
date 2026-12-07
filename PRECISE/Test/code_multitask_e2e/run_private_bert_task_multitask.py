@@ -103,7 +103,10 @@ def _build_env(
     env["PYTHONPATH"] = os.pathsep.join(pythonpath_entries)
     env["MPCA_CRYPTEN_COMPAT_ENABLE"] = "1"
 
-    if approx_profile == "ours":
+    enable_operator_config = approx_profile == "ours" or not (
+        softmax_method == "reciprocal" and gelu_method == "fourier" and relu_method == "original"
+    )
+    if enable_operator_config:
         env["MPCA_APPROX_ENABLE"] = "1"
         env["MPCA_APPROX_PROFILE"] = approx_profile
         env["MPCA_SOFTMAX_METHOD"] = softmax_method
@@ -111,10 +114,13 @@ def _build_env(
         env["MPCA_RELU_METHOD"] = relu_method
         env["MPCA_PRECISION_BITS"] = str(int(precision_bits))
         env["MPCA_USE_CUDA"] = "1" if use_cuda else "0"
-        env["MPCA_SOFTMAX_RK2_ITER"] = str(int(softmax_rk2_iter))
-        env["MPCA_GELU_RK8_COMPARE_BITWIDTH"] = str(int(gelu_rk8_compare_bitwidth))
         if softmax_method == "rk2":
+            env["MPCA_SOFTMAX_RK2_ITER"] = str(int(softmax_rk2_iter))
             env["MPCA_SOFTMAX_RK2_USE_32BIT_COMPARE"] = "1"
+        if gelu_method in ("rk8", "degree14"):
+            env["MPCA_GELU_RK8_COMPARE_BITWIDTH"] = str(int(gelu_rk8_compare_bitwidth))
+        if gelu_method == "degree16":
+            env["MPCA_GELU_DEGREE16_COMPARE_BITWIDTH"] = "13"
 
     env["MPCA_RUNTIME_REPORT_PATH"] = str(output_dir / "runtime_report.json")
     env["TOKENIZERS_PARALLELISM"] = "false"

@@ -302,7 +302,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--methods",
         type=str,
-        default="bolt,fourier,degree8,degree14",
+        default="bolt,fourier,degree16",
         help="Comma-separated method labels.",
     )
     return parser.parse_args()

@@ -11,11 +11,10 @@ if [[ -e "$RESULT_ROOT" ]]; then
 fi
 mkdir -p "$RESULT_ROOT"
 
-if [[ ! -f "$ROOT_DIR/PRECISE/Test/cache/lambada_openai/lambada_test.jsonl" || ! -f "$ROOT_DIR/PRECISE/Test/cache/wikitext103/wiki.test.tokens" ]]; then
-  echo "Missing GPT-2 public data cache; running scripts/download_data.sh"
+if [[ ! -f "$ROOT_DIR/PRECISE/Test/cache/wikitext103/wiki.test.tokens" ]]; then
+  echo "Missing WikiText-103 cache; running scripts/download_data.sh"
   bash "$ROOT_DIR/scripts/download_data.sh"
 fi
 
-RESULT_ROOT="$RESULT_ROOT/bert_gpt2" bash "$ROOT_DIR/PRECISE/Test/scripts/run_accuracy_redesign_bert_gpt2.sh"
-RESULT_ROOT="$RESULT_ROOT/3davatar" bash "$ROOT_DIR/PRECISE/Test/code_degree14_e2e/run_3dgs_quality_degree_compare.sh"
+RESULT_ROOT="$RESULT_ROOT" bash "$ROOT_DIR/PRECISE/Test/scripts/run_accuracy_redesign_bert_gpt2.sh"
 echo "Task accuracy outputs written to: $RESULT_ROOT"

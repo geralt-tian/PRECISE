@@ -12,12 +12,13 @@ from statistics import mean, stdev
 from typing import Dict, Iterable, List, Tuple
 
 NETWORK_ORDER = ["LAN", "WAN"]
-METHOD_ORDER = ["bolt", "fourier", "degree8", "degree14"]
+METHOD_ORDER = ["bolt", "fourier", "degree8", "degree14", "degree16"]
 METHOD_DISPLAY = {
-    "bolt": "BOLT",
+    "bolt": "BOLT+",
     "fourier": "SHAFT (Fourier)",
-    "degree8": "degree-8 (ours)",
-    "degree14": "degree-14 (ours)",
+    "degree8": "degree-8 (legacy)",
+    "degree14": "degree-14 (legacy)",
+    "degree16": "PRECISE GELU (degree-16)",
 }
 BATCH_ORDER = [2**14, 2**16, 2**18, 2**20]
 

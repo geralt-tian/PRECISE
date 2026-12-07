@@ -120,6 +120,8 @@ def maybe_apply_approximation_config_from_env() -> None:
         cfg.functions.softmax_rk2_compare_bitwidth = int(os.environ["MPCA_SOFTMAX_RK2_COMPARE_BITWIDTH"])
     if "MPCA_GELU_RK8_COMPARE_BITWIDTH" in os.environ:
         cfg.functions.gelu_rk8_compare_bitwidth = int(os.environ["MPCA_GELU_RK8_COMPARE_BITWIDTH"])
+    if "MPCA_GELU_DEGREE16_COMPARE_BITWIDTH" in os.environ:
+        cfg.functions.gelu_degree16_compare_bitwidth = int(os.environ["MPCA_GELU_DEGREE16_COMPARE_BITWIDTH"])
     if "MPCA_GELU_FS_TERMS" in os.environ:
         cfg.functions.gelu_fs_terms = int(os.environ["MPCA_GELU_FS_TERMS"])
     if "MPCA_SOFTMAX_ODE_ITER" in os.environ:

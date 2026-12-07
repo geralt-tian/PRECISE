@@ -11,16 +11,15 @@ from approx_sensitivity_common import format_float, load_json, markdown_table, w
 
 
 BERT_TASKS = ["bert_sst2", "bert_qnli", "bert_rte", "bert_cola"]
-GPT2_TASKS = ["gpt2_lambada", "gpt2_wikitext103"]
+GPT2_TASKS = ["gpt2_wikitext103"]
 TASKS = BERT_TASKS + GPT2_TASKS
-CONFIGS = ["shaft", "ours_rk8", "ours_degree14"]
+CONFIGS = ["shaft", "ours_degree16"]
 
 TASK_DISPLAY = {
     "bert_sst2": "BERT / SST-2",
     "bert_qnli": "BERT / QNLI",
     "bert_rte": "BERT / RTE",
     "bert_cola": "BERT / CoLA",
-    "gpt2_lambada": "GPT-2 / LAMBADA",
     "gpt2_wikitext103": "GPT-2 / WikiText-103",
 }
 
@@ -29,7 +28,6 @@ METRIC_DISPLAY = {
     "bert_qnli": "Accuracy",
     "bert_rte": "Accuracy",
     "bert_cola": "Accuracy",
-    "gpt2_lambada": "Accuracy",
     "gpt2_wikitext103": "Perplexity",
 }
 
@@ -55,14 +53,13 @@ def _format_metric(value: object) -> str:
     return format_float(value, 4)
 
 
-def _task_spread(task_id: str, values: List[float]) -> str:
-    if not values:
+def _max_dev(task_id: str, plaintext: float | None, values: List[float]) -> str:
+    if plaintext is None or not values:
         return "n/a"
-    if task_id in BERT_TASKS or task_id == "gpt2_lambada":
-        return f"{(max(values) - min(values)) * 100:.2f} pp"
-    if task_id == "gpt2_wikitext103":
-        return format_float(max(values) - min(values), 4)
-    return "n/a"
+    diff = max(abs(v - plaintext) for v in values)
+    if task_id in BERT_TASKS:
+        return f"{diff * 100:.2f} pp"
+    return format_float(diff, 4)
 
 
 def _collect_missing_outputs(reference: dict | None, results: Dict[str, dict | None]) -> List[str]:
@@ -80,9 +77,7 @@ def _infer_blocker(task_id: str, reference: dict | None, results: Dict[str, dict
     if not missing:
         return None
     if task_id == "gpt2_wikitext103" and reference is None:
-        return "WikiText-103 outputs are missing; the run was likely skipped because wiki.test.tokens was unavailable."
-    if task_id == "gpt2_lambada":
-        return "GPT-2 / LAMBADA shard aggregation is incomplete."
+        return "WikiText-103 outputs are missing; run scripts/download_data.sh to prepare wiki.test.tokens."
     return "Missing outputs: " + ", ".join(missing)
 
 
@@ -103,7 +98,6 @@ def _load_task_payload(result_root: Path, task_id: str) -> dict:
         "status": status,
         "blocker": _infer_blocker(task_id, reference, results),
         "sample_count": None if reference is None else int(reference.get("sample_count", 0)),
-        "full_validation": bool(task_id in {"bert_rte", "bert_cola"} and reference and int(reference.get("sample_count", 0)) > 128),
     }
 
 
@@ -114,22 +108,17 @@ def _build_table_row(task_id: str, payload: dict) -> dict:
 
     plaintext_value = None if reference is None else reference.get(metric_key)
     shaft_value = None if results["shaft"] is None else results["shaft"].get(metric_key)
-    ours_rk8_value = None if results["ours_rk8"] is None else results["ours_rk8"].get(metric_key)
-    ours_degree14_value = None if results["ours_degree14"] is None else results["ours_degree14"].get(metric_key)
+    precise_value = None if results["ours_degree16"] is None else results["ours_degree16"].get(metric_key)
 
-    spread_values: List[float] = []
-    for value in (plaintext_value, shaft_value, ours_rk8_value, ours_degree14_value):
-        if value is not None:
-            spread_values.append(float(value))
+    compared = [float(v) for v in (shaft_value, precise_value) if v is not None]
 
     return {
         "Task": TASK_DISPLAY[task_id],
         "Metric": METRIC_DISPLAY[task_id],
         "Plaintext": _format_metric(plaintext_value),
         "SHAFT": _format_metric(shaft_value),
-        "Ours (rk8)": _format_metric(ours_rk8_value),
-        "Ours (degree14)": _format_metric(ours_degree14_value),
-        "Spread / Drop": _task_spread(task_id, spread_values),
+        "PRECISE": _format_metric(precise_value),
+        "Max dev.": _max_dev(task_id, None if plaintext_value is None else float(plaintext_value), compared),
         "Status": payload["status"],
     }
 
@@ -161,29 +150,15 @@ def main() -> None:
     if not table_ready:
         return
 
+    fieldnames = ["Task", "Metric", "Plaintext", "SHAFT", "PRECISE", "Max dev.", "Status"]
     with open(summary_dir / "bert_gpt2_table.csv", "w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(
-            handle,
-            fieldnames=["Task", "Metric", "Plaintext", "SHAFT", "Ours (rk8)", "Ours (degree14)", "Spread / Drop", "Status"],
-        )
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(table_rows)
 
     markdown = markdown_table(
-        ["Task", "Metric", "Plaintext", "SHAFT", "Ours (rk8)", "Ours (degree14)", "Spread / Drop", "Status"],
-        [
-            [
-                row["Task"],
-                row["Metric"],
-                row["Plaintext"],
-                row["SHAFT"],
-                row["Ours (rk8)"],
-                row["Ours (degree14)"],
-                row["Spread / Drop"],
-                row["Status"],
-            ]
-            for row in table_rows
-        ],
+        fieldnames,
+        [[row[k] for k in fieldnames] for row in table_rows],
     )
     (summary_dir / "bert_gpt2_table.md").write_text(markdown, encoding="utf-8")
 
